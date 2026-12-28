@@ -94,7 +94,7 @@
     />
     <link rel="icon" href="static/media/favicon.svg?v=20260814-2" type="image/svg+xml" />
     <link rel="icon" href="static/media/favicon.png?v=20260814-2" type="image/png" sizes="96x96" />
-    <link rel="stylesheet" href="static/css/style.css?v=20260821-1" />
+    <link rel="stylesheet" href="static/css/style.css?v=e7f6ad7f" />
     <script src="static/js/main.js?v=20260815-1" defer></script>
     <script src="static/js/pointcloud-demo.js?v=20260821-3" defer></script>
   </head>
@@ -476,10 +476,10 @@
 
           <figure class="diagram">
             <img
-              src="static/media/pixdepth/hero.webp"
-              alt="PXDepth teaser comparing indoor, outdoor, and wild-scene point clouds alongside global accuracy, boundary CD, and latency results."
-              width="2697"
-              height="1862"
+              src="static/media/pixdepth/hero.webp?v=242ba6fc"
+              alt="Indoor, outdoor, and in-the-wild point clouds. PXDepth achieves 94.8% global δ₁, 80.7 mm boundary CD, and 190.0 ms latency at 1022 × 770."
+              width="2700"
+              height="1875"
               loading="lazy"
             />
           </figure>
@@ -548,15 +548,14 @@
           <figure class="media-panel">
             <div class="media-canvas result-media-canvas">
               <img
-                src="static/media/pixdepth/results.webp?v=20260816-2"
-                alt="Qualitative point-cloud comparison between MoGe-2, MDA, PPD, InfiniDepth, and PXDepth across indoor and outdoor scenes."
+                src="static/media/pixdepth/results.webp?v=d4096cab"
+                alt="Five scenes comparing MDA, PPD, InfiniDepth, and PXDepth. Red arrows and boxes highlight thin structures in the images and reconstructed point clouds."
                 width="2600"
-                height="1619"
+                height="1795"
                 loading="lazy"
               />
               <div class="result-image-labels" aria-label="Compared methods">
                 <span>Image</span>
-                <span>MoGe-2</span>
                 <span>MDA</span>
                 <span>PPD</span>
                 <span>InfiniDepth</span>
@@ -580,24 +579,25 @@
                 <colgroup>
                   <col class="benchmark-col-category" />
                   <col class="benchmark-col-method" />
-                  <col class="benchmark-col-metric" span="4" />
+                  <col class="benchmark-col-metric" span="2" />
                   <col class="benchmark-col-boundary" />
+                  <col class="benchmark-col-local" span="2" />
                   <col class="benchmark-col-latency" />
                 </colgroup>
                 <thead>
                   <tr>
                     <th class="table-left" scope="col" rowspan="2">Category</th>
                     <th class="table-left" scope="col" rowspan="2">Method</th>
-                    <th scope="colgroup" colspan="2">MoGe Benchmark</th>
-                    <th scope="colgroup" colspan="3">MDA Benchmark</th>
-                    <th scope="col" rowspan="2">Latency ↓</th>
+                    <th scope="colgroup" colspan="2">Global Accuracy</th>
+                    <th class="geometry-cell" scope="colgroup" colspan="3">Boundary and Local Geometry</th>
+                    <th scope="col" rowspan="2">Latency (ms) ↓</th>
                   </tr>
                   <tr>
                     <th scope="col">Rel ↓</th>
                     <th scope="col">δ₁ ↑</th>
-                    <th scope="col">Rel ↓</th>
-                    <th scope="col">δ₁ ↑</th>
-                    <th class="edge-cd-col" scope="col">Boundary CD ↓</th>
+                    <th class="geometry-cell" scope="col">CD (mm) ↓</th>
+                    <th class="geometry-cell" scope="col">Local Rel ↓</th>
+                    <th class="geometry-cell" scope="col">Local δ<sub>0.01</sub> ↑</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -608,28 +608,28 @@
                     <th class="method-cell" scope="row">DA V2</th>
                     <td>8.0</td>
                     <td>93.0</td>
-                    <td>4.7</td>
-                    <td>96.5</td>
-                    <td class="edge-cd-col">112.8</td>
-                    <td>55.3</td>
+                    <td class="geometry-cell">117.0</td>
+                    <td class="geometry-cell">2.06</td>
+                    <td class="geometry-cell">61.95</td>
+                    <td>56.5</td>
                   </tr>
                   <tr>
                     <th class="method-cell" scope="row">DepthPro</th>
                     <td>6.7</td>
                     <td>93.6</td>
-                    <td>3.9</td>
-                    <td><strong>97.0</strong></td>
-                    <td class="edge-cd-col">106.4</td>
-                    <td>206.8</td>
+                    <td class="geometry-cell">111.2</td>
+                    <td class="geometry-cell">2.03</td>
+                    <td class="geometry-cell">63.78</td>
+                    <td>223.7</td>
                   </tr>
                   <tr>
                     <th class="method-cell" scope="row">MoGe-2</th>
                     <td><strong>5.1</strong></td>
                     <td><strong>95.6</strong></td>
-                    <td><strong>3.5</strong></td>
-                    <td>96.9</td>
-                    <td class="edge-cd-col"><strong>100.3</strong></td>
-                    <td><strong>32.9</strong></td>
+                    <td class="geometry-cell">102.5</td>
+                    <td class="geometry-cell">2.11</td>
+                    <td class="geometry-cell">63.99</td>
+                    <td>71.5</td>
                   </tr>
                   <tr class="group-start">
                     <th class="category-cell" scope="rowgroup" rowspan="4">
@@ -638,48 +638,48 @@
                     <th class="method-cell" scope="row">InfiniDepth</th>
                     <td>7.2</td>
                     <td>94.1</td>
-                    <td>4.7</td>
-                    <td>96.7</td>
-                    <td class="edge-cd-col">98.9</td>
-                    <td>65.7</td>
+                    <td class="geometry-cell">116.6</td>
+                    <td class="geometry-cell">2.17</td>
+                    <td class="geometry-cell">60.26</td>
+                    <td>163.7</td>
                   </tr>
                   <tr>
                     <th class="method-cell" scope="row">PPD</th>
                     <td>7.5</td>
                     <td>92.6</td>
-                    <td>4.4</td>
-                    <td>96.5</td>
-                    <td class="edge-cd-col">93.7</td>
-                    <td>209.8</td>
+                    <td class="geometry-cell">117.6</td>
+                    <td class="geometry-cell">2.05</td>
+                    <td class="geometry-cell">63.84</td>
+                    <td>783.9</td>
                   </tr>
                   <tr>
                     <th class="method-cell" scope="row">MDA</th>
                     <td>8.2</td>
                     <td>90.5</td>
-                    <td><strong>3.6</strong></td>
-                    <td>96.7</td>
-                    <td class="edge-cd-col">72.8</td>
-                    <td>267.1</td>
+                    <td class="geometry-cell">84.7</td>
+                    <td class="geometry-cell">2.47</td>
+                    <td class="geometry-cell">63.26</td>
+                    <td>222.9</td>
                   </tr>
                   <tr class="is-ours">
                     <th class="method-cell" scope="row">
                       <span>PXDepth</span>
                     </th>
-                    <td><strong>5.8</strong></td>
-                    <td><strong>94.8</strong></td>
-                    <td><strong>3.6</strong></td>
-                    <td><strong>97.0</strong></td>
-                    <td class="edge-cd-col"><strong>70.6</strong></td>
-                    <td><strong>56.4</strong></td>
+                    <td>5.8</td>
+                    <td>94.8</td>
+                    <td class="geometry-cell"><strong>80.7</strong></td>
+                    <td class="geometry-cell"><strong>1.91</strong></td>
+                    <td class="geometry-cell"><strong>71.22</strong></td>
+                    <td>190.0</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p class="table-note">
-              Rel and δ₁ measure global depth accuracy, while Boundary CD
-              measures boundary sharpness. Boundary CD is
-              reported in millimeters (mm). Latency is measured per image at
-              518 × 518 on an RTX 5880 GPU and reported in milliseconds (ms).
+              Global accuracy is averaged over eight datasets. Boundary Chamfer distance (CD)
+              and local metrics are averaged over five. Rel and δ are percentages.<br />
+              We report median latency per image on an RTX 5880 Ada at the nearest supported
+              size to 1022&nbsp;×&nbsp;770. DepthPro uses 1536&nbsp;×&nbsp;1536.
             </p>
           </div>
         </div>
