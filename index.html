@@ -94,7 +94,7 @@
     />
     <link rel="icon" href="static/media/favicon.svg?v=20260814-2" type="image/svg+xml" />
     <link rel="icon" href="static/media/favicon.png?v=20260814-2" type="image/png" sizes="96x96" />
-    <link rel="stylesheet" href="static/css/style.css?v=e7f6ad7f" />
+    <link rel="stylesheet" href="static/css/style.css?v=7cab77c0" />
     <script src="static/js/main.js?v=20260815-1" defer></script>
     <script src="static/js/pointcloud-demo.js?v=20260821-3" defer></script>
   </head>
@@ -676,10 +676,14 @@
               </table>
             </div>
             <p class="table-note">
-              Global accuracy is averaged over eight datasets. Boundary Chamfer distance (CD)
-              and local metrics are averaged over five. Rel and δ are percentages.<br />
-              We report median latency per image on an RTX 5880 Ada at the nearest supported
-              size to 1022&nbsp;×&nbsp;770. DepthPro uses 1536&nbsp;×&nbsp;1536.
+              <span>
+                Global accuracy is averaged over 8 datasets, boundary and local metrics over 5 datasets.
+                Rel and δ are in percent. CD is in mm.
+              </span>
+              <span>
+                We report median latency per image on an RTX&nbsp;5880&nbsp;Ada at the
+                supported resolution closest to 1022&nbsp;×&nbsp;770.
+              </span>
             </p>
           </div>
         </div>

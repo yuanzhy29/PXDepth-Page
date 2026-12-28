@@ -1531,6 +1531,11 @@ tr.is-ours .method-cell > span::after {
   text-align: center;
 }
 
+.table-note > span {
+  display: block;
+  text-wrap: balance;
+}
+
 .citation-section {
   padding-bottom: 34px;
 }
